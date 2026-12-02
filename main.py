@@ -1,4 +1,5 @@
 from flask import Flask, request, render_template
+from datetime import datetime # 日付の扱いを行うためにdatetimeをインポート
 import random # ランダムデータ作成のためのライブラリ
 
 app = Flask(__name__)
@@ -99,7 +100,52 @@ def uranai():
 # 5. 占いデータ送信先と占い結果表示画面
 @app.route('/uranai/play', methods=["POST"]) # ディレクトリがパスで指定されてる。POSTメソッドが指定されるので占いの演算を行うとわかる。
 def uranai_play():
-    return "占い結果画面（実装予定）"
+    # 名前と生年月日を取得
+    name = request.form.get("name", "").strip()
+    birthday_str = request.form.get("birthday", "")
+
+    # 占い結果のリスト(int型)
+    results_table = [5, 1, 3, 2, 4]
+
+    # 占い結果に対応するメッセージ
+    messages = {
+        5: "perfect!!宝くじが当たるような完璧な1日になるでしょう!!",
+        4: "wonderful!!信号に1つも引っかからないような素晴らしい1日になるでしょう!!",
+        3: "nice!!道端で100円を拾うような良い1日になるでしょう!!",
+        2: "not bad!!晴れのち雨って感じの1日になるでしょう!!",
+        1: "too bad!!何をしてもうまくいかないので家から一歩も出ないような1日になるでしょう!!"
+    }
+
+    # 名前または生年月日が未入力の場合(3条件のうちの2つ)
+    if not name or not birthday_str:
+        uranai_rank = 1 # 入力不備の時は占い結果の番号は1とする
+        result_message = "入力不備で占えませんでした"
+
+    else:
+        try: # エラーに備えてtry-expectで囲む
+            # 現在日付を整数に変換
+            today_int = int(datetime.now().strftime("%Y%m%d"))
+
+            # 生年月日を整数に変換
+            birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
+            birth_int = int(birth_date.strftime("%Y%m%d"))
+
+            # 占い結果を計算
+            diff = abs(today_int - birth_int)
+            index = (diff * len(name)) % 5
+            uranai_rank = results_table[index] # 計算した数字を結果に反映させる
+
+            # 上で出した結果に対応するメッセージを取得
+            result_message = messages[uranai_rank]
+
+        except ValueError:
+            # 生年月日が日付に変換できない場合(3条件のうちの残りの1つ)
+            uranai_rank = 1 # 入力不備の時は占い結果の番号は1とする
+            result_message = "入力不備で占えませんでした"
+
+    return render_template('uranai_play.html',
+                            uranai_rank=uranai_rank,
+                            result_message=result_message)
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
