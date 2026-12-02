@@ -32,9 +32,24 @@ def janken_play():
     # 接待モードの実装
     is_settai = request.form.get("is_settai", None) # form(ページの入力欄)からチェックボックスの状態を取得
 
-    if is_settai
-    # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
+    # 接待モードがオンの時
+    if is_settai == "on":
+        if hand is None: # 手を指定してない場合は強制的に自分の手をグーにして考える
+            hand = "rock"
+
+        if hand == "rock":
+            cpu = "scissor"
+
+        elif hand == "scissor":
+            cpu = "paper"
+
+        elif hand == "paper":
+            cpu = "rock"
+
+    # 接待モードがオンでない時
+    else:
+        cpu = random.choice(["rock", "scissor", "paper"]) # リストの中からランダムに選ぶ
+
 
     # じゃんけん処理
     if hand == cpu:
