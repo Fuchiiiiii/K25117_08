@@ -29,6 +29,10 @@ def janken_play():
     # <input type="radio" id="hand_paper" value="paper" name="hand">
     hand = request.form.get("hand", None) # "hand"の値がなければNoneが引数となる。3種類のボタンの"hand"の中から1つ選ばれてるのでそれを特定(取得)する
 
+    # 接待モードの実装
+    is_settai = request.form.get("is_settai", None) # form(ページの入力欄)からチェックボックスの状態を取得
+
+    if is_settai
     # リストの中からランダムに選ぶ
     cpu = random.choice(["rock", "scissor", "paper"])
 
