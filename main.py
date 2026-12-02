@@ -3,7 +3,7 @@ import random # ランダムデータ作成のためのライブラリ
 
 app = Flask(__name__)
 
-# 1. プロジェクトのトップ（じゃんけんアプリや、課題のアプリへのリンクを配置するだけ）
+# 1. プロジェクトのトップ（じゃんけんアプリや占いアプリへのリンクを配置するだけ）
 @app.route('/') # ルートディレクトリにいる時に以下の関数が実行される。このルートディレクトリがプロジェクトのトップである。
 def index():
     return render_template('index.html') # 関数により、HTMLのテンプレートを呼び出してそれに従ってHTMLを組み立ててもらう。サーバ→クライアントにHTMLを返す。
@@ -90,7 +90,16 @@ def janken_play():
                             cpu=cpu,
                             is_win=is_win)
 
+# 4. 占いアプリの入力フォーム
+@app.route('/uranai') # /から始まるのでルートディレクトリ直下。占いのために生年月日と名前を入力する画面のページ。
+def uranai():
+    # 占いの入力画面のテンプレートを呼び出し
+    return render_template('uranai_form.html') # HTMLをテンプレートから組み立てて呼び出して表示させる
 
+# 5. 占いデータ送信先と占い結果表示画面
+@app.route('/uranai/play', methods=["POST"]) # ディレクトリがパスで指定されてる。POSTメソッドが指定されるので占いの演算を行うとわかる。
+def uranai_play():
+    return "占い結果画面（実装予定）"
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
