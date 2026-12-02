@@ -29,10 +29,30 @@ def janken_play():
     # <input type="radio" id="hand_paper" value="paper" name="hand">
     hand = request.form.get("hand", None) # "hand"の値がなければNoneが引数となる。3種類のボタンの"hand"の中から1つ選ばれてるのでそれを特定(取得)する
 
-    # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
+    # 接待モードの実装
+    is_settai = request.form.get("is_settai", None) # form(ページの入力欄)からチェックボックスの状態を取得
+
+    # 接待モードがオンの時
+    if is_settai == "on":
+        if hand is None: # 手を指定してない場合は強制的に自分の手をグーにして考える
+            hand = "rock"
+
+        if hand == "rock":
+            cpu = "scissor"
+
+        elif hand == "scissor":
+            cpu = "paper"
+
+        elif hand == "paper":
+            cpu = "rock"
+
+    # 接待モードがオンでない時
+    else:
+        cpu = random.choice(["rock", "scissor", "paper"]) # リストの中からランダムに選ぶ
+
 
     # じゃんけん処理
+    is_win = False # 勝敗のフラグ
     if hand == cpu:
         result_message = "あいこ"
     else:
@@ -40,18 +60,21 @@ def janken_play():
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         # 自分がチョキを出した時
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         # 自分がパーを出した時
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         # 手を選ばなかった時
@@ -64,7 +87,9 @@ def janken_play():
                             result_message=result_message,
                             name=name,
                             hand=hand,
-                            cpu=cpu)
+                            cpu=cpu,
+                            is_win=is_win)
+
 
 
 if __name__ == '__main__':
