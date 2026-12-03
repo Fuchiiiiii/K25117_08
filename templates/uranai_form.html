@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
     <title>占いアプリ</title>
 </head>
 <body>
@@ -10,7 +11,7 @@
         <h1>占いアプリ</h1>
         <form action="/uranai/play" method="POST">
             <p>
-                <label for="your_name">名前：</label>
+                <label for="your_name">お名前：</label>
                 <input type="text" id="your_name" name="name">
             </p>
             <p>
